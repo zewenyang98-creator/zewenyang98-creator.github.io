@@ -43,6 +43,15 @@ nav_order: 6
 <div class="activities-grid">
 
   <div style="width: 300px;">
+    <a href="/activities/bar-night-at-placa-catalunya/">
+      <img src="/assets/img/bar-night-at-placa-catalunya-1.jpg" alt="加泰罗尼亚广场的酒吧之夜" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px;">
+    </a>
+    <p style="margin-top: 10px; font-size: 1.1em;">
+      <a href="/activities/bar-night-at-placa-catalunya/"><strong>加泰罗尼亚广场的酒吧之夜</strong></a>
+    </p>
+  </div>
+
+  <div style="width: 300px;">
     <a href="/activities/weekend-notes/">
       <img src="/assets/img/weekend-notes.jpg" alt="咖啡厅内的电脑、平板和咖啡" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px;">
     </a>
