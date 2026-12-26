@@ -1,6 +1,6 @@
 <header>
   <!-- Nav Bar -->
-  <nav id="navbar" class="navbar navbar-light navbar-expand-sm {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" role="navigation">
+  <nav id="navbar" class="navbar navbar-light navbar-expand-lg {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" role="navigation">
     <div class="container">
       {% if page.permalink != '/' %}
         <a class="navbar-brand title font-weight-lighter" href="{{ site.baseurl }}/">
@@ -116,7 +116,7 @@
                 </li>
               {% endif %}
               {% if p.permalink == '/teaching/' %}
-                <li class="nav-item" id="family-shortcut" hidden>
+                <li class="nav-item" id="family-shortcut">
                   <a class="nav-link" href="https://family-moments.yangzewen21.workers.dev/" rel="noreferrer">Family</a>
                 </li>
               {% endif %}
@@ -144,40 +144,6 @@
       </div>
     </div>
   </nav>
-  <script>
-    (() => {
-      const item = document.getElementById("family-shortcut");
-      if (!item) return;
-      const key = "showFamilyShortcut";
-      const navbar = document.getElementById("navbar");
-
-      // This preference only controls visibility. Cloudflare Access protects the diary.
-      function syncShortcut() {
-        const hash = location.hash;
-        const change = hash === "#family-on" || hash === "#family-off";
-        let show = hash === "#family-on";
-        try {
-          if (!change) show = localStorage.getItem(key) === "1";
-          else if (show) localStorage.setItem(key, "1");
-          else localStorage.removeItem(key);
-        } catch {
-          // With storage disabled the shortcut is available only on this page.
-          if (!change) return;
-        }
-        item.hidden = !show;
-        navbar.classList.toggle("navbar-expand-sm", !show);
-        navbar.classList.toggle("navbar-expand-lg", show);
-        if (change) history.replaceState(history.state, "", location.pathname + location.search);
-      }
-
-      syncShortcut();
-      window.addEventListener("hashchange", syncShortcut);
-      window.addEventListener("pageshow", syncShortcut);
-      window.addEventListener("storage", (event) => {
-        if (event.key === key || event.key === null) syncShortcut();
-      });
-    })();
-  </script>
   {% if site.enable_progressbar %}
     <!-- Scrolling Progress Bar -->
     <progress id="progress" value="0">
