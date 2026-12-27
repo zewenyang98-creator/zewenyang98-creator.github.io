@@ -62,19 +62,42 @@ I mainly study catastrophic outburst floods on Earth, and I also extend this wor
 </section>
 
 <style>
+  .about-article > .profile {
+    margin-top: 0.45rem;
+  }
+
+  .about-article > .profile figure {
+    margin-bottom: 0.5rem;
+  }
+
+  @media (max-width: 575.98px) {
+    .about-article {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .about-article > .post-header {
+      order: -1;
+    }
+
+    .about-article > .profile {
+      margin: 0 0 0.75rem;
+    }
+  }
+
   .research-landscapes {
     clear: both;
-    margin: 2.5rem 0 3rem;
+    margin: 1.5rem 0 2rem;
   }
 
   .research-landscapes h2 {
-    margin-bottom: 1.25rem;
+    margin-bottom: 0.75rem;
   }
 
   .research-landscapes-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1rem;
+    gap: 0.5rem;
     position: relative;
   }
 
