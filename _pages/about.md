@@ -70,6 +70,13 @@ I mainly study catastrophic outburst floods on Earth, and I also extend this wor
     margin-bottom: 0.5rem;
   }
 
+  @media (min-width: 992px) {
+    .about-article > .profile figure {
+      width: 85%;
+      margin-inline: auto;
+    }
+  }
+
   @media (max-width: 575.98px) {
     .about-article {
       display: flex;
