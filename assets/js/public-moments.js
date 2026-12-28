@@ -67,11 +67,19 @@
     if (!show) return;
     const back = make("a", "← Moments");
     back.href = "#";
+    const toolbar = make("div");
+    toolbar.className = "moments-toolbar";
+    toolbar.append(back);
     const content = make("article", "正在加载…");
-    detail.replaceChildren(back, content);
+    detail.replaceChildren(toolbar, content);
     window.scrollTo(0, 0);
     try {
       const row = await get("/" + id);
+      const edit = make("a", "站主登录编辑");
+      edit.href = "https://moments-admin.yangzewen21.workers.dev/?edit=" + id;
+      edit.className = "moment-publish";
+      edit.rel = "noreferrer";
+      toolbar.append(edit);
       const date = make("time", row.day + " · 星期" + "日一二三四五六"[new Date(row.day + "T12:00:00").getDay()]);
       date.dateTime = row.day;
       const photos = make("div");
